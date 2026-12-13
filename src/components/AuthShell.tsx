@@ -23,7 +23,7 @@ export default function AuthShell({
         <div className="mt-6 space-y-4">{children}</div>
         <div className="mt-6 text-center text-slate-300">{footer}</div>
       </div>
-      <p className="mt-4 text-xs text-slate-500">Layout only. Accounts are connected in Phase 2.</p>
+      
     </main>
   );
 }
