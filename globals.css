@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { min-height: 100%; }
+body {
+  background-color: #050b1f;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(59,130,246,.25), transparent 60%),
+    linear-gradient(rgba(34,211,238,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,.07) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+  color: #e6f6ff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .neon-card {
+    @apply rounded-2xl border border-neon/40 bg-navy-800/70 backdrop-blur;
+    box-shadow: 0 0 24px rgba(34,211,238,.12), inset 0 0 20px rgba(59,130,246,.08);
+  }
+  .neon-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-neon bg-neon/10 px-5 py-3 font-display text-sm uppercase tracking-widest text-neon-soft transition hover:bg-neon/25 active:scale-95;
+    box-shadow: 0 0 18px rgba(34,211,238,.3);
+  }
+  .neon-input {
+    @apply w-full rounded-xl border border-neon/30 bg-navy-900/80 px-4 py-3 text-base text-white placeholder:text-slate-500 outline-none focus:border-neon;
+  }
+  .glow-text { text-shadow: 0 0 24px rgba(34,211,238,.7); }
+}
