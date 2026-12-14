@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import RoomClicker from "@/components/RoomClicker";
-import OwnerTools from "@/components/OwnerTools";
+import RoomPanel from "@/components/RoomPanel";
 import LeaveButton from "@/components/LeaveButton";
 
 export default async function RoomPage({ params }: { params: Promise<{ id: string }> }) {
@@ -48,20 +48,19 @@ export default async function RoomPage({ params }: { params: Promise<{ id: strin
         }}
         initialMine={Number(stats?.added ?? 0)}
       />
-      <div className="mx-auto max-w-xl px-4 pb-12">
-        {role === "owner" ? (
-          <OwnerTools
-            roomId={room.id}
-            goal={Number(room.goal)}
-            click={Number(room.default_click)}
-            enabled={room.clicking_enabled}
-          />
-        ) : (
-          <div className="mt-6 flex justify-center">
-            <LeaveButton roomId={room.id} />
-          </div>
-        )}
-      </div>
+      <RoomPanel
+        roomId={room.id}
+        role={role}
+        userId={user.id}
+        goal={Number(room.goal)}
+        click={Number(room.default_click)}
+        enabled={room.clicking_enabled}
+      />
+      {role !== "owner" && (
+        <div className="mx-auto flex max-w-xl justify-center px-4 pb-12">
+          <LeaveButton roomId={room.id} />
+        </div>
+      )}
     </>
   );
 }
